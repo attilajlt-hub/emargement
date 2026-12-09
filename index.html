@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Émargement carte cadeau 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f3;--paper:#fff;--ink:#1d252c;--mute:#5d6973;--line:#d7dde2;--slate:#2f3d4a;--slate2:#3d4d5c;--tile:#b8472a;--ok:#1f6b4a;--okbg:#e6f3ec}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:hidden}
+header{background:var(--slate);color:#f2f5f7;padding:28px max(5vw,16px) 76px}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.08;margin:0 0 10px;font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:4px 22px;color:#c9d3db;font-size:15px}.meta b{color:#fff;font-weight:500}
+.prog{margin-top:18px;display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:10px;background:var(--slate2);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#f08a63;transition:width .5s}
+.count{font-weight:700;white-space:nowrap}
+main{padding:0 max(5vw,16px) 40px;margin-top:-52px}
+.sheet{background:var(--paper);border-radius:12px;box-shadow:0 1px 2px #0002,0 10px 30px #0001;overflow:hidden}
+.intro{padding:16px 18px;border-bottom:1px solid var(--line);font-size:15px;color:var(--mute)}
+.intro b{color:var(--ink)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);min-height:68px}
+.row:last-child{border-bottom:0}
+.num{width:24px;flex:none;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.name{flex:1;font-weight:500;font-size:17px}
+.row.done{background:var(--okbg)}
+.done .st{color:var(--ok);font-weight:500;font-size:15px;white-space:nowrap}
+button{font:inherit;font-size:16px;min-height:46px;padding:0 18px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+button.pri{background:var(--tile);border-color:var(--tile);color:#fff;font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid #f08a63;outline-offset:2px}
+.msg{padding:22px 18px;color:var(--mute)}
+.err{color:var(--tile)}
+.ov{position:fixed;inset:0;background:#0b1117b3;display:none;align-items:center;justify-content:center;padding:12px;z-index:10}
+.ov.on{display:flex}
+.pad{background:var(--paper);border-radius:14px;width:min(640px,100%);padding:20px;max-height:100%;overflow:auto}
+.pad h2{font-size:26px;line-height:1.1;margin:0 0 4px}
+.small{font-size:14px;color:var(--mute);margin:0}
+.pad label{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:16px}
+.pad label.d{align-items:center;flex-wrap:wrap}
+input[type=date]{font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:24px;height:24px;margin:1px 0 0;flex:none;accent-color:var(--tile)}
+canvas{display:block;width:100%;aspect-ratio:600/240;background:#fbfcfc;border:2px solid var(--line);border-radius:10px;touch-action:none}
+.padbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:14px}
+.padbar div{display:flex;gap:10px;flex-wrap:wrap}
+.thanks{text-align:center;padding:10px 0}
+.thanks .tick{width:64px;height:64px;border-radius:50%;background:var(--okbg);color:var(--ok);display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 12px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1>Émargement — Carte cadeau 200 €</h1>
+  <div class="meta"><span>Entreprise : <b>Assistance Dépannage Toiture</b></span><span>Responsable : <b>Lydia Benyayer</b></span></div>
+  <div class="prog"><div class="bar"><i id="barI"></i></div><span class="count" id="count">Chargement…</span></div>
+ </div>
+</header>
+<main>
+ <div class="wrap">
+  <div class="sheet">
+   <p class="intro"><b>Touchez « Signer » à côté de votre nom</b>, indiquez la date à laquelle vous avez reçu votre carte, puis signez avec le doigt.</p>
+   <div id="list"><p class="msg">Chargement de la liste…</p></div>
+  </div>
+ </div>
+</main>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="padT">
+ <div class="pad" id="padBox">
+  <div id="form">
+   <h2 id="padT">Signature</h2>
+   <p class="small">Carte cadeau de 200 € — Assistance Dépannage Toiture</p>
+   <label class="d">Carte cadeau reçue le <input type="date" id="pdate"></label>
+   <label><input type="checkbox" id="pok"> <span>Je certifie avoir reçu ma carte cadeau d'une valeur de 200 €.</span></label>
+   <canvas id="cv" width="600" height="240" aria-label="Zone de signature"></canvas>
+   <p class="small" style="margin-top:6px">Signez avec le doigt dans le cadre.</p>
+   <div class="padbar">
+    <button id="pclear">Effacer</button>
+    <div><button id="pcancel">Annuler</button><button class="pri" id="psave" disabled>Valider</button></div>
+   </div>
+   <p class="small err" id="perr" style="margin-top:10px"></p>
+  </div>
+  <div id="done" class="thanks" hidden>
+   <div class="tick">✓</div>
+   <h2>Merci, c'est signé !</h2>
+   <p class="small" id="doneT"></p>
+   <p style="margin-top:16px"><button class="pri" id="pclose">Fermer</button></p>
+  </div>
+ </div>
+</div>
+
+<script>
+(function(){
+ var $=function(s){return document.querySelector(s)};
+ var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+ var etat=[],target=null,strokes=[],cur=null,busy=false;
+
+ // Les données sont lues et enregistrées dans le Google Sheet de la responsable (sans cookies Google)
+ var API="https://script.google.com/macros/s/AKfycbwvhcfH3ZYtt7bYwztNLkcKunuqVWyWXcLP5EmG_hoV07oGIv7jR5FdYaUj1EYFUdUkkg/exec";
+ function call(fn,args,ok,ko){
+  var req=fn==="signer"
+   ?fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"signer",n:args[0],date:args[1],image:args[2]})})
+   :fetch(API+"?action=etat&t="+Date.now(),{credentials:"omit"});
+  req.then(function(r){if(!r.ok)throw new Error("Erreur réseau ("+r.status+").");return r.json()})
+   .then(function(j){if(!j||!j.ok)throw new Error(j&&j.error||"Erreur d'enregistrement.");ok(j.etat)})
+   .catch(function(e){ko(e)});
+ }
+
+ function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+
+ function render(){
+  var n=etat.filter(function(r){return r.date}).length;
+  $("#count").textContent=n+" / "+etat.length+" signatures";
+  $("#barI").style.width=(etat.length?n/etat.length*100:0)+"%";
+  $("#list").innerHTML=etat.map(function(r){
+   return r.date
+    ?'<div class="row done"><span class="num">'+r.n+'</span><span class="name">'+esc(r.nom)+'</span><span class="st">✓ Signé · '+esc(r.date)+'</span></div>'
+    :'<div class="row"><span class="num">'+r.n+'</span><span class="name">'+esc(r.nom)+'</span><button class="pri" data-n="'+r.n+'">Signer</button></div>';
+  }).join("");
+ }
+ function load(){
+  call("getEtat",[],function(e){etat=e;render()},function(){$("#list").innerHTML='<p class="msg err">Impossible de charger la liste. Vérifiez votre connexion puis rechargez la page.</p>'});
+ }
+
+ // ---- zone de signature ----
+ var cv=$("#cv"),ctx=cv.getContext("2d");
+ function redraw(){
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,600,240);
+  ctx.strokeStyle="#c9d0d6";ctx.lineWidth=2;ctx.setLineDash([8,8]);ctx.beginPath();ctx.moveTo(30,190);ctx.lineTo(570,190);ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle="#111a22";ctx.lineWidth=5;ctx.lineCap="round";ctx.lineJoin="round";
+  strokes.forEach(function(st){ctx.beginPath();st.forEach(function(p,i){i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])});if(st.length===1)ctx.lineTo(st[0][0]+1,st[0][1]);ctx.stroke()});
+  check();
+ }
+ function pt(e){var r=cv.getBoundingClientRect();return [Math.round((e.clientX-r.left)/r.width*600),Math.round((e.clientY-r.top)/r.height*240)]}
+ cv.addEventListener("pointerdown",function(e){e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}cur=[pt(e)];strokes.push(cur);redraw()});
+ cv.addEventListener("pointermove",function(e){if(!cur)return;e.preventDefault();var p=pt(e),l=cur[cur.length-1];if(Math.abs(p[0]-l[0])+Math.abs(p[1]-l[1])>=2){cur.push(p);redraw()}});
+ ["pointerup","pointercancel","pointerleave"].forEach(function(t){cv.addEventListener(t,function(){cur=null;check()})});
+ function ink(){var t=0;strokes.forEach(function(s){for(var i=1;i<s.length;i++)t+=Math.hypot(s[i][0]-s[i-1][0],s[i][1]-s[i-1][1])});return t}
+ function check(){$("#psave").disabled=busy||!(ink()>=60&&$("#pok").checked&&$("#pdate").value)}
+ $("#pok").addEventListener("change",check);$("#pdate").addEventListener("input",check);
+ $("#pclear").addEventListener("click",function(){strokes=[];redraw()});
+
+ // Image exportée sans le trait pointillé, fond blanc
+ function exportPng(){
+  var c=document.createElement("canvas");c.width=600;c.height=240;var x=c.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,600,240);x.strokeStyle="#111a22";x.lineWidth=5;x.lineCap="round";x.lineJoin="round";
+  strokes.forEach(function(st){x.beginPath();st.forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});if(st.length===1)x.lineTo(st[0][0]+1,st[0][1]);x.stroke()});
+  return c.toDataURL("image/png");
+ }
+
+ function openPad(n){
+  var r=etat[n-1];if(!r||r.date)return;
+  target=n;strokes=[];busy=false;$("#perr").textContent="";
+  $("#padT").textContent=r.nom;$("#pok").checked=false;$("#pdate").value=today();$("#pdate").max=today();
+  $("#psave").textContent="Valider";$("#form").hidden=false;$("#done").hidden=true;
+  $("#ov").classList.add("on");document.body.style.overflow="hidden";redraw();
+ }
+ function closePad(){$("#ov").classList.remove("on");document.body.style.overflow="";target=null}
+ $("#pcancel").addEventListener("click",closePad);$("#pclose").addEventListener("click",closePad);
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&target!==null&&!busy)closePad()});
+ $("#list").addEventListener("click",function(e){var b=e.target.closest("[data-n]");if(b)openPad(+b.getAttribute("data-n"))});
+
+ $("#psave").addEventListener("click",function(){
+  if(busy||target===null)return;busy=true;check();$("#psave").textContent="Enregistrement…";$("#perr").textContent="";
+  var n=target,nom=etat[n-1].nom,date=$("#pdate").value;
+  call("signer",[n,date,exportPng()],function(e){
+   etat=e;render();busy=false;
+   var d=date.split("-");$("#doneT").textContent=nom+" — carte reçue le "+d[2]+"/"+d[1]+"/"+d[0]+".";
+   $("#form").hidden=true;$("#done").hidden=false;
+  },function(err){
+   busy=false;$("#psave").textContent="Valider";check();
+   $("#perr").textContent=(err&&err.message?err.message:"Erreur d'enregistrement.")+" Réessayez.";
+   load();
+  });
+ });
+
+ document.addEventListener("visibilitychange",function(){if(!document.hidden&&target===null)load()});
+ load();
+})();
+</script>
+</body>
+</html>
